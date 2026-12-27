@@ -1,0 +1,1240 @@
+
+/* ==========================================
+   🌙 رياض الإيمان
+   التصميم الرئيسي الكامل
+========================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;500;600;700;800&display=swap');
+
+/* ==========================================
+   الإعدادات العامة
+========================================== */
+
+:root {
+    --primary: #174b78;
+    --primary-dark: #103657;
+    --primary-light: #286a9d;
+    --secondary: #d5b36a;
+    --background: #f3f7fb;
+    --surface: #ffffff;
+    --text: #24394c;
+    --muted: #718397;
+    --border: #e0e9f1;
+    --success: #27865a;
+    --danger: #c84e56;
+    --shadow: 0 8px 28px rgba(24, 65, 100, 0.09);
+    --radius: 18px;
+    --transition: 0.25s ease;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 100px;
+}
+
+body {
+    font-family: "Cairo", sans-serif;
+    direction: rtl;
+    background: var(--background);
+    color: var(--text);
+    line-height: 1.9;
+    min-height: 100vh;
+    transition: background var(--transition), color var(--transition);
+}
+
+button,
+input {
+    font-family: inherit;
+}
+
+button {
+    cursor: pointer;
+    border: none;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+img {
+    max-width: 100%;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+/* ==========================================
+   الهيدر
+========================================== */
+
+.main-header {
+    width: 100%;
+    min-height: 82px;
+    background: var(--surface);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 6%;
+    gap: 20px;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 3px 18px rgba(20, 55, 85, 0.08);
+    border-bottom: 1px solid var(--border);
+}
+
+.logo {
+    color: var(--primary);
+    font-size: 25px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.logo::before {
+    content: "🌙 ";
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+.header-actions nav {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.header-actions nav a {
+    color: var(--text);
+    font-weight: 600;
+    font-size: 14px;
+    transition: var(--transition);
+}
+
+.header-actions nav a:hover {
+    color: var(--secondary);
+}
+
+#themeBtn {
+    width: 43px;
+    height: 43px;
+    border-radius: 50%;
+    background: #eaf2f8;
+    color: var(--primary);
+    font-size: 20px;
+    transition: var(--transition);
+}
+
+#themeBtn:hover {
+    transform: rotate(20deg);
+    background: #d9e9f6;
+}
+
+/* ==========================================
+   القسم الرئيسي
+========================================== */
+
+.hero {
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+    padding: 90px 20px 85px;
+    background: linear-gradient(
+        135deg,
+        #103657,
+        #174b78 55%,
+        #286a9d
+    );
+    color: white;
+}
+
+.hero::before,
+.hero::after {
+    content: "✦";
+    position: absolute;
+    color: rgba(255, 255, 255, 0.12);
+    font-size: 120px;
+}
+
+.hero::before {
+    top: 10px;
+    right: 8%;
+}
+
+.hero::after {
+    bottom: 5px;
+    left: 9%;
+}
+
+.hero h1 {
+    font-family: "Amiri", serif;
+    font-size: clamp(35px, 5vw, 58px);
+    margin-bottom: 15px;
+    color: #f4dfaa;
+}
+
+.hero p {
+    max-width: 750px;
+    margin: 0 auto 25px;
+    color: #e2edf7;
+    font-size: 16px;
+}
+
+.hero-search {
+    display: flex;
+    max-width: 590px;
+    margin: 30px auto 0;
+    background: white;
+    border-radius: 50px;
+    padding: 7px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.17);
+}
+
+#searchInput {
+    flex: 1;
+    min-width: 0;
+    padding: 12px 20px;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: #24394c;
+    font-size: 15px;
+}
+
+#searchInput::placeholder {
+    color: #91a0ad;
+}
+
+#searchBtn {
+    padding: 11px 26px;
+    border-radius: 40px;
+    background: var(--secondary);
+    color: #263b4c;
+    font-weight: 800;
+    transition: var(--transition);
+}
+
+#searchBtn:hover {
+    background: #e8c982;
+    transform: scale(1.03);
+}
+
+/* ==========================================
+   الأقسام العامة
+========================================== */
+
+section:not(.hero) {
+    padding: 55px 6%;
+}
+
+.section-title {
+    text-align: center;
+    color: var(--primary);
+    font-size: 28px;
+    font-weight: 800;
+    margin-bottom: 12px;
+}
+
+.section-description {
+    text-align: center;
+    color: var(--muted);
+    margin-bottom: 30px;
+}
+
+/* ==========================================
+   المعلومات اليومية
+========================================== */
+
+.daily-section {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.daily-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 25px;
+    box-shadow: var(--shadow);
+    position: relative;
+    overflow: hidden;
+}
+
+.daily-card h3 {
+    color: var(--primary);
+    margin-bottom: 12px;
+    font-size: 19px;
+}
+
+.daily-verse,
+.daily-hadith {
+    font-family: "Amiri", serif;
+    font-size: 21px;
+    color: var(--text);
+    line-height: 2.1;
+}
+
+/* ==========================================
+   شبكة الأقسام
+========================================== */
+
+.categories-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+    margin-top: 30px;
+}
+
+.category {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    min-height: 145px;
+    padding: 23px 12px;
+    color: var(--primary);
+    font-size: 16px;
+    font-weight: 700;
+    box-shadow: var(--shadow);
+    transition: transform var(--transition), border-color var(--transition), background var(--transition);
+}
+
+.category:hover {
+    transform: translateY(-7px);
+    border-color: var(--secondary);
+    background: #f8fbff;
+}
+
+.category:active {
+    transform: scale(0.97);
+}
+
+/* ==========================================
+   الدروس التعليمية
+========================================== */
+
+.education-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+    margin-top: 30px;
+}
+
+.education-btn {
+    min-height: 125px;
+    border-radius: var(--radius);
+    background: linear-gradient(145deg, #174b78, #286a9d);
+    color: white;
+    font-size: 17px;
+    font-weight: 700;
+    padding: 20px;
+    box-shadow: var(--shadow);
+    transition: var(--transition);
+}
+
+.education-btn:hover {
+    transform: translateY(-6px);
+    background: linear-gradient(145deg, #103657, #174b78);
+}
+
+/* ==========================================
+   منطقة المحتوى
+========================================== */
+
+#contentSection {
+    max-width: 1200px;
+    margin: auto;
+}
+
+#contentTitle {
+    text-align: center;
+    color: var(--primary);
+    font-size: 30px;
+    margin-bottom: 25px;
+}
+
+#backBtn {
+    display: inline-block;
+    background: var(--primary);
+    color: white;
+    padding: 10px 24px;
+    border-radius: 30px;
+    font-weight: 700;
+    margin-bottom: 25px;
+    transition: var(--transition);
+}
+
+#backBtn:hover {
+    background: var(--primary-dark);
+    transform: translateX(4px);
+}
+
+#contentList {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+}
+
+/* ==========================================
+   بطاقات المحتوى
+========================================== */
+
+.content-card,
+.detail-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 25px;
+    box-shadow: var(--shadow);
+    transition: var(--transition);
+}
+
+.content-card:hover {
+    transform: translateY(-3px);
+}
+
+.content-card small {
+    display: inline-block;
+    color: var(--secondary);
+    font-weight: 800;
+    margin-bottom: 10px;
+}
+
+.content-card h3,
+.detail-card h2 {
+    color: var(--primary);
+    font-size: 21px;
+    margin-bottom: 12px;
+}
+
+.content-card p {
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+.content-card-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+.content-card-heading h3 {
+    margin-bottom: 8px;
+}
+
+.read-button {
+    display: inline-block;
+    padding: 10px 22px;
+    border-radius: 30px;
+    background: var(--primary);
+    color: white;
+    font-weight: 700;
+    transition: var(--transition);
+}
+
+.read-button:hover {
+    background: var(--primary-dark);
+    transform: translateX(-3px);
+}
+
+/* ==========================================
+   التفاصيل
+========================================== */
+
+.detail-card {
+    grid-column: 1 / -1;
+    padding: 35px;
+}
+
+.detail-card h2 {
+    font-family: "Amiri", serif;
+    font-size: 32px;
+    text-align: center;
+    border-bottom: 2px solid var(--border);
+    padding-bottom: 15px;
+    margin-bottom: 20px;
+}
+
+.detail-summary {
+    background: #edf5fb;
+    color: var(--primary-dark);
+    padding: 18px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    font-weight: 700;
+}
+
+.detail-text {
+    font-family: "Amiri", serif;
+    font-size: 21px;
+    line-height: 2.2;
+    color: var(--text);
+    white-space: normal;
+    margin: 20px 0;
+}
+
+.detail-explanation,
+.detail-lessons {
+    background: #f5f8fb;
+    border-right: 4px solid var(--secondary);
+    border-radius: 12px;
+    padding: 20px;
+    margin: 22px 0;
+}
+
+.detail-explanation h3,
+.detail-lessons h3 {
+    color: var(--primary);
+    margin-bottom: 12px;
+}
+
+.detail-lessons ul {
+    padding-right: 25px;
+}
+
+.detail-lessons li {
+    margin-bottom: 8px;
+}
+
+.detail-info,
+.detail-source {
+    margin: 15px 0;
+    color: var(--muted);
+}
+
+.detail-info strong,
+.detail-source strong {
+    color: var(--primary);
+}
+
+/* ==========================================
+   أزرار المفضلة
+========================================== */
+
+.favorite-button {
+    background: #edf3f8;
+    color: var(--primary);
+    border-radius: 30px;
+    min-width: 42px;
+    min-height: 40px;
+    padding: 7px 15px;
+    font-size: 20px;
+    transition: var(--transition);
+}
+
+.favorite-button:hover {
+    background: #dceaf5;
+    transform: scale(1.06);
+}
+
+.favorite-button.active {
+    color: #d94e6a;
+    background: #fff0f3;
+}
+
+.remove-favorite {
+    background: #fff0f0;
+    color: #bb4850;
+    padding: 9px 18px;
+    border-radius: 25px;
+    margin-right: 8px;
+    margin-top: 12px;
+    font-weight: 700;
+}
+
+.remove-favorite:hover {
+    background: #ffe0e0;
+}
+
+/* ==========================================
+   المفضلة
+========================================== */
+
+#favoritesList {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.empty-message {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 35px;
+    background: var(--surface);
+    color: var(--muted);
+    border-radius: var(--radius);
+    border: 1px dashed var(--border);
+}
+
+/* ==========================================
+   المسابقة الدينية
+========================================== */
+
+#quizSection {
+    max-width: 1050px;
+    margin: 0 auto;
+    padding-top: 50px;
+    padding-bottom: 65px;
+}
+
+#quizSection > h2,
+#quizQuestion {
+    text-align: center;
+}
+
+#quizProgress {
+    color: var(--primary);
+    font-weight: 800;
+    font-size: 16px;
+    text-align: center;
+    margin-bottom: 12px;
+}
+
+#quizScore {
+    color: var(--secondary);
+    font-size: 17px;
+    font-weight: 800;
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+#quizQuestion {
+    background: var(--surface);
+    color: var(--primary);
+    padding: 30px 20px;
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+    font-size: 24px;
+    font-weight: 800;
+    margin-bottom: 25px;
+    line-height: 1.8;
+}
+
+/* ==========================================
+   اختيار مستويات المسابقة
+========================================== */
+
+.quiz-level-picker {
+    margin-bottom: 35px;
+}
+
+.quiz-level-heading {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.quiz-level-heading h2 {
+    color: var(--primary);
+    font-size: 27px;
+    margin-bottom: 8px;
+}
+
+.quiz-level-heading p {
+    color: var(--muted);
+}
+
+.quiz-level-buttons {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.quiz-level-button {
+    background: var(--surface);
+    border: 2px solid var(--border);
+    border-radius: 20px;
+    padding: 25px 15px;
+    min-height: 160px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    color: var(--primary);
+    box-shadow: var(--shadow);
+    transition: var(--transition);
+}
+
+.quiz-level-button:hover {
+    transform: translateY(-7px);
+    border-color: var(--secondary);
+    background: #f8fbff;
+}
+
+.quiz-level-button span {
+    font-size: 34px;
+}
+
+.quiz-level-button strong {
+    font-size: 20px;
+}
+
+.quiz-level-button small {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* ==========================================
+   اختيارات الإجابات
+========================================== */
+
+#quizOptions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.quiz-option {
+    background: var(--surface);
+    color: var(--primary);
+    border: 2px solid var(--border);
+    padding: 18px 20px;
+    border-radius: 15px;
+    font-size: 16px;
+    font-weight: 700;
+    text-align: right;
+    transition: var(--transition);
+}
+
+.quiz-option:hover:not(:disabled) {
+    border-color: var(--secondary);
+    background: #f3f8fc;
+    transform: translateY(-2px);
+}
+
+.quiz-option:disabled {
+    cursor: default;
+    opacity: 1;
+}
+
+.quiz-option.correct {
+    border-color: var(--success);
+    background: #e6f7ed;
+    color: #176b42;
+}
+
+.quiz-option.incorrect {
+    border-color: var(--danger);
+    background: #fff0f0;
+    color: #a52d38;
+}
+
+/* ==========================================
+   تفسير الإجابات
+========================================== */
+
+#quizFeedback {
+    margin-top: 22px;
+    color: var(--text);
+    line-height: 1.9;
+}
+
+.quiz-explanation {
+    padding: 22px;
+    border-radius: 16px;
+    border-right: 5px solid var(--primary);
+    background: var(--surface);
+    box-shadow: var(--shadow);
+}
+
+.quiz-explanation h3 {
+    margin-bottom: 10px;
+    font-size: 19px;
+}
+
+.quiz-explanation p {
+    margin-bottom: 8px;
+}
+
+.correct-feedback {
+    border-right-color: var(--success);
+    background: #effaf3;
+}
+
+.correct-feedback h3 {
+    color: var(--success);
+}
+
+.incorrect-feedback {
+    border-right-color: var(--danger);
+    background: #fff4f4;
+}
+
+.incorrect-feedback h3 {
+    color: var(--danger);
+}
+
+.quiz-source {
+    color: var(--muted);
+    font-size: 13px;
+    padding-top: 8px;
+    border-top: 1px solid var(--border);
+}
+
+/* ==========================================
+   أزرار المسابقة
+========================================== */
+
+#nextQuestionBtn,
+#restartQuizBtn,
+.change-quiz-level-button {
+    display: inline-block;
+    background: var(--primary);
+    color: white;
+    padding: 13px 28px;
+    border-radius: 35px;
+    margin-top: 25px;
+    margin-left: 8px;
+    font-size: 15px;
+    font-weight: 800;
+    transition: var(--transition);
+}
+
+#nextQuestionBtn:hover,
+#restartQuizBtn:hover,
+.change-quiz-level-button:hover {
+    background: var(--primary-dark);
+    transform: translateY(-3px);
+}
+
+.change-quiz-level-button {
+    background: var(--secondary);
+    color: #263b4c;
+}
+
+.change-quiz-level-button:hover {
+    background: #e8c982;
+}
+
+/* ==========================================
+   النتيجة النهائية
+========================================== */
+
+.quiz-result {
+    text-align: center;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    padding: 35px 20px;
+    box-shadow: var(--shadow);
+    grid-column: 1 / -1;
+}
+
+.quiz-result-icon {
+    font-size: 65px;
+    margin-bottom: 12px;
+}
+
+.quiz-result h2 {
+    color: var(--primary);
+    font-size: 27px;
+}
+
+.quiz-result-score {
+    color: var(--primary);
+    font-size: 40px;
+    font-weight: 800;
+    margin: 10px 0;
+}
+
+.quiz-result-percentage {
+    color: var(--secondary);
+    font-size: 25px;
+    font-weight: 800;
+}
+
+.quiz-result-message {
+    color: var(--muted);
+    margin: 12px 0;
+    font-size: 17px;
+}
+
+.quiz-result-level {
+    color: var(--primary);
+    font-weight: 700;
+}
+
+/* ==========================================
+   الفوتر
+========================================== */
+
+.main-footer {
+    background: #103657;
+    color: white;
+    padding: 35px 6%;
+    text-align: center;
+}
+
+.main-footer p {
+    color: #d5e2ed;
+    font-size: 14px;
+}
+
+.main-footer strong {
+    color: #e6c77e;
+}
+
+/* ==========================================
+   الوضع الليلي
+========================================== */
+
+body.dark-mode {
+    --background: #101d2a;
+    --surface: #192b3b;
+    --text: #e6edf4;
+    --muted: #aab9c7;
+    --border: #304457;
+    --primary: #82b9e3;
+    --primary-dark: #173d5d;
+    --primary-light: #4c91c3;
+    --shadow: 0 8px 28px rgba(0, 0, 0, 0.2);
+}
+
+body.dark-mode .main-header {
+    background: #142536;
+}
+
+body.dark-mode .logo {
+    color: #91c4e9;
+}
+
+body.dark-mode .header-actions nav a {
+    color: #e2ebf3;
+}
+
+body.dark-mode #themeBtn {
+    background: #293f53;
+    color: #f5d88c;
+}
+
+body.dark-mode .category,
+body.dark-mode .content-card,
+body.dark-mode .detail-card,
+body.dark-mode .daily-card,
+body.dark-mode .quiz-level-button,
+body.dark-mode .quiz-option,
+body.dark-mode #quizQuestion,
+body.dark-mode .quiz-result {
+    background: var(--surface);
+    color: var(--text);
+    border-color: var(--border);
+}
+
+body.dark-mode .category:hover,
+body.dark-mode .quiz-level-button:hover,
+body.dark-mode .quiz-option:hover:not(:disabled) {
+    background: #21394e;
+}
+
+body.dark-mode .content-card h3,
+body.dark-mode .detail-card h2,
+body.dark-mode .detail-explanation h3,
+body.dark-mode .detail-lessons h3,
+body.dark-mode .section-title,
+body.dark-mode #contentTitle {
+    color: #91c4e9;
+}
+
+body.dark-mode .detail-summary {
+    background: #21394e;
+    color: #dceaf5;
+}
+
+body.dark-mode .detail-explanation,
+body.dark-mode .detail-lessons {
+    background: #203548;
+}
+
+body.dark-mode .daily-verse,
+body.dark-mode .daily-hadith,
+body.dark-mode .detail-text {
+    color: #e6edf4;
+}
+
+body.dark-mode .favorite-button {
+    background: #294257;
+    color: #c4dced;
+}
+
+body.dark-mode .favorite-button.active {
+    background: #512b3b;
+    color: #ff9db0;
+}
+
+body.dark-mode .quiz-option.correct {
+    background: #1e4936;
+    color: #a8edc5;
+}
+
+body.dark-mode .quiz-option.incorrect {
+    background: #522b32;
+    color: #ffc1c5;
+}
+
+body.dark-mode .correct-feedback {
+    background: #1e4936;
+}
+
+body.dark-mode .incorrect-feedback {
+    background: #522b32;
+}
+
+body.dark-mode .quiz-source {
+    color: #b5c4d2;
+}
+
+body.dark-mode .empty-message {
+    background: var(--surface);
+    color: var(--muted);
+}
+
+body.dark-mode .remove-favorite {
+    background: #512b32;
+    color: #ffc1c5;
+}
+
+/* ==========================================
+   تأثيرات عامة
+========================================== */
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible {
+    outline: 3px solid var(--secondary);
+    outline-offset: 3px;
+}
+
+button:active {
+    transform: scale(0.98);
+}
+
+/* ==========================================
+   الأجهزة اللوحية
+========================================== */
+
+@media (max-width: 950px) {
+
+    .categories-grid,
+    .education-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .header-actions {
+        gap: 12px;
+    }
+
+    .header-actions nav {
+        gap: 12px;
+    }
+
+    .header-actions nav a {
+        font-size: 13px;
+    }
+
+}
+
+/* ==========================================
+   الهواتف
+========================================== */
+
+@media (max-width: 650px) {
+
+    .main-header {
+        flex-wrap: wrap;
+        justify-content: center;
+        padding: 12px 4%;
+        gap: 10px;
+    }
+
+    .logo {
+        width: 100%;
+        text-align: center;
+        font-size: 23px;
+    }
+
+    .header-actions {
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .header-actions nav {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .header-actions nav a {
+        font-size: 12px;
+    }
+
+    #themeBtn {
+        width: 38px;
+        height: 38px;
+    }
+
+    .hero {
+        padding: 65px 18px;
+    }
+
+    .hero p {
+        font-size: 14px;
+    }
+
+    .hero-search {
+        border-radius: 15px;
+    }
+
+    #searchInput {
+        padding: 10px;
+        font-size: 13px;
+    }
+
+    #searchBtn {
+        padding: 10px 16px;
+        font-size: 13px;
+    }
+
+    section:not(.hero) {
+        padding: 38px 4%;
+    }
+
+    .section-title {
+        font-size: 23px;
+    }
+
+    .daily-section {
+        grid-template-columns: 1fr;
+    }
+
+    .categories-grid,
+    .education-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .category {
+        min-height: 115px;
+        padding: 16px 8px;
+        font-size: 13px;
+    }
+
+    .education-btn {
+        min-height: 100px;
+        padding: 12px;
+        font-size: 14px;
+    }
+
+    #contentList,
+    #favoritesList {
+        grid-template-columns: 1fr;
+    }
+
+    .content-card,
+    .detail-card {
+        padding: 20px;
+    }
+
+    .detail-card h2 {
+        font-size: 27px;
+    }
+
+    .detail-text {
+        font-size: 19px;
+    }
+
+    #contentTitle {
+        font-size: 24px;
+    }
+
+    #quizSection {
+        padding: 35px 4%;
+    }
+
+    #quizQuestion {
+        font-size: 19px;
+        padding: 22px 15px;
+    }
+
+    .quiz-level-buttons {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .quiz-level-button {
+        min-height: 115px;
+    }
+
+    #quizOptions {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .quiz-option {
+        padding: 15px;
+        font-size: 14px;
+    }
+
+    .quiz-level-heading h2 {
+        font-size: 22px;
+    }
+
+    .quiz-result {
+        padding: 25px 15px;
+    }
+
+    .quiz-result-score {
+        font-size: 34px;
+    }
+
+    #nextQuestionBtn,
+    #restartQuizBtn,
+    .change-quiz-level-button {
+        width: 100%;
+        margin: 10px 0 0;
+    }
+
+    .main-footer {
+        padding: 28px 15px;
+    }
+
+}
+
+/* ==========================================
+   الهواتف الصغيرة
+========================================== */
+
+@media (max-width: 380px) {
+
+    .categories-grid,
+    .education-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero h1 {
+        font-size: 32px;
+    }
+
+    .header-actions nav {
+        gap: 8px;
+    }
+
+    .header-actions nav a {
+        font-size: 11px;
+    }
+
+}

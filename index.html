@@ -1,0 +1,288 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#09264b">
+    <meta name="description" content="رياض الإيمان موسوعة إسلامية للتعلم والاستفادة.">
+    <title>رياض الإيمان | موسوعتك الإسلامية</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="quran-text.css">
+    <link rel="stylesheet" href="quran-audio.css">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="main-header">
+        <div class="logo">
+            <div class="logo-icon">☪</div>
+            <div>
+                <h1>رياض الإيمان</h1>
+                <p>رحلتك اليومية في رحاب الإسلام</p>
+            </div>
+        </div>
+
+        <nav class="header-actions">
+            <a href="#home">الرئيسية 🏠</a>
+            <a href="#categories">الأقسام ▦</a>
+            <a href="#favorites">المفضلة ♡</a>
+            <a href="#quiz">المسابقة 🏆</a>
+            <button id="themeBtn" type="button">🌙</button>
+        </nav>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <div class="hero-decoration">۞ موسوعتك الإسلامية الشاملة ۞</div>
+            <h2>أهلاً بك في رياض الإيمان</h2>
+            <p>
+                تعلّم دينك، واكتشف جمال القرآن والسنة،
+                وتعرّف على قصص الأنبياء والصحابة.
+            </p>
+
+            <div class="search-box">
+                <input id="searchInput" type="search"
+                       placeholder="اكتب ما تريد البحث عنه...">
+                <button id="searchBtn" type="button">بحث</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- DAILY CONTENT -->
+    <section class="daily-section">
+        <article class="daily-card">
+            <h3>⭐ آية اليوم</h3>
+            <p class="daily-verse">﴿وَقُل رَّبِّ زِدْنِي عِلْمًا﴾</p>
+            <p>سورة طه – الآية 114</p>
+        </article>
+
+        <article class="daily-card">
+            <h3>🌸 حديث اليوم</h3>
+            <p class="daily-hadith">
+                «إنما الأعمال بالنيات، وإنما لكل امرئ ما نوى»
+            </p>
+            <p>رواه البخاري ومسلم</p>
+        </article>
+    </section>
+
+    <!-- CATEGORIES -->
+    <section id="categories">
+        <div class="section-title">
+            <div class="decoration">❈</div>
+            <h2>أقسام الموسوعة الإسلامية</h2>
+            <p>اكتشف أبواب العلم والمعرفة الإسلامية</p>
+        </div>
+
+        <div class="categories-grid">
+            <button class="category" data-category="quran">
+                <span class="category-icon">📖</span>
+                <span>القرآن الكريم</span>
+            </button>
+
+            <button class="category" data-category="hadith">
+                <span class="category-icon">📜</span>
+                <span>الأحاديث النبوية</span>
+            </button>
+
+            <button class="category" data-category="aqeedah">
+                <span class="category-icon">📚</span>
+                <span>العقيدة الإسلامية</span>
+            </button>
+
+            <button class="category" data-category="prophets">
+                <span class="category-icon">🕋</span>
+                <span>قصص الأنبياء</span>
+            </button>
+
+            <button class="category" data-category="seerah">
+                <span class="category-icon">🌙</span>
+                <span>السيرة النبوية</span>
+            </button>
+
+            <button class="category" data-category="companions">
+                <span class="category-icon">👥</span>
+                <span>الصحابة والصحابيات</span>
+            </button>
+
+            <button class="category" data-category="sunan">
+                <span class="category-icon">🌱</span>
+                <span>السنن النبوية</span>
+            </button>
+
+            <button class="category" data-category="worship">
+                <span class="category-icon">🤲</span>
+                <span>العبادات والفقه</span>
+            </button>
+
+            <button class="category" data-category="adhkar">
+                <span class="category-icon">📿</span>
+                <span>الأذكار والأدعية</span>
+            </button>
+
+            <button class="category" data-category="manners">
+                <span class="category-icon">❤️</span>
+                <span>الأخلاق والآداب</span>
+            </button>
+
+            <button class="category" data-category="history">
+                <span class="category-icon">🏛️</span>
+                <span>التاريخ الإسلامي</span>
+            </button>
+
+            <button class="category" data-category="namesOfAllah">
+                <span class="category-icon">✨</span>
+                <span>أسماء الله الحسنى</span>
+            </button>
+
+            <button class="category" data-category="riyad">
+                <span class="category-icon">📕</span>
+                <span>رياض الصالحين</span>
+            </button>
+
+            <button class="category" data-category="tajweed">
+                <span class="category-icon">📗</span>
+                <span>أحكام التجويد</span>
+            </button>
+
+            <button class="category" data-category="islamicLessons">
+                <span class="category-icon">🎓</span>
+                <span>دروس إسلامية</span>
+            </button>
+
+            <button class="category" data-category="quiz">
+                <span class="category-icon">🏆</span>
+                <span>المسابقة الدينية</span>
+            </button>
+        </div>
+    </section>
+
+    <!-- EDUCATIONAL PICTURES -->
+    <section id="education">
+        <div class="section-title">
+            <div class="decoration">❈</div>
+            <h2>تعلّم بالصور والرسومات</h2>
+            <p>دروس مصوّرة لفهم العبادات وأحكام التلاوة</p>
+        </div>
+
+        <div class="education-grid">
+
+            <button class="education-btn" data-topic="wudu">
+                <img
+                    src="https://i.pinimg.com/736x/e7/d9/55/e7d95512dd755d7994d72d884d733702.jpg"
+                    alt="رسم تعليمي لخطوات الوضوء"
+                    loading="lazy">
+                <span>💧 تعلّم الوضوء</span>
+            </button>
+
+            <button class="education-btn" data-topic="prayer">
+                <img
+                    src="https://www.liveworksheets.com/sites/default/files/styles/worksheet/public/def_files/2022/8/18/208180809462195563/208180809462195563001.jpg"
+                    alt="رسم تعليمي لوضعيات الصلاة"
+                    loading="lazy">
+                <span>🕌 تعلّم الصلاة</span>
+            </button>
+
+            <button class="education-btn" data-topic="hajj">
+                <img
+                    src="https://xnnrgnazirrqvdgfhvou.supabase.co/storage/v1/object/public/study-guide-assets/guide_6806b303-0594-446e-9469-dc97e3f3df13/hajj_rituals_diagram.png"
+                    alt="رسم توضيحي لمناسك الحج"
+                    loading="lazy">
+                <span>🕋 تعلّم الحج</span>
+            </button>
+
+            <button class="education-btn" data-topic="tajweed">
+                <img
+                    src="https://www.karimia.com/wp-content/uploads/2019/04/Tajweed-2-1024x725.jpeg"
+                    alt="ملصق تعليمي لقواعد التجويد"
+                    loading="lazy">
+                <span>📖 أحكام التجويد</span>
+            </button>
+
+        </div>
+    </section>
+
+    <!-- CONTENT -->
+    <section class="content-section" id="contentSection" hidden>
+        <div class="content-header">
+            <h2 id="contentTitle">المحتوى</h2>
+            <button id="backBtn" type="button">← العودة</button>
+        </div>
+        <div id="contentList"></div>
+    </section>
+
+    <!-- QUIZ -->
+    <section class="quiz-section" id="quizSection" hidden>
+        <div class="quiz-card">
+            <h2>🏆 المسابقة الدينية</h2>
+            <p id="quizProgress">السؤال 1</p>
+            <p id="quizScore">النقاط: 0</p>
+            <h3 id="quizQuestion"></h3>
+            <div id="quizOptions"></div>
+            <p id="quizFeedback"></p>
+
+            <button id="nextQuestionBtn" type="button" hidden>
+                السؤال التالي
+            </button>
+
+            <button id="restartQuizBtn" type="button" hidden>
+                إعادة المسابقة
+            </button>
+        </div>
+    </section>
+
+    <!-- FAVORITES -->
+    <section class="favorites-section" id="favorites">
+        <div class="section-title">
+            <div class="decoration">❈</div>
+            <h2>⭐ مكتبتك الخاصة</h2>
+            <p>احفظ المواضيع المفيدة للرجوع إليها لاحقاً</p>
+        </div>
+        <div id="favoritesList"></div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="main-footer">
+        <h3>۞ رياض الإيمان ۞</h3>
+        <p>موسوعة إسلامية للتعلم والاستفادة</p>
+        <p>اللهم علّمنا ما ينفعنا وانفعنا بما علّمتنا</p>
+        <p>جميع الحقوق محفوظة © رياض الإيمان</p>
+    </footer>
+
+
+
+<script src="data.js"></script>
+<script src="data-extra.js"></script>
+<script src="riyad-index.js"></script>
+<script src="riyad-ui.js"></script>
+<script src="riyad-data.js"></script>
+<script src="riyad-tawba.js"></script>
+<script src="riyad-tawba-2.js"></script>
+<script src="riyad-tawba-3.js"></script>
+<script src="riyad-sabr.js"></script>
+<script src="riyad-sabr-2.js"></script>
+<script src="riyad-sabr-3.js"></script>
+<script src="riyad-sabr-4.js"></script>
+<script src="riyad-sabr-5.js"></script>
+<script src="riyad-sabr-6.js"></script>
+<script src="riyad-sabr-7.js"></script>
+<script src="riyad-sabr-8.js"></script>
+<script src="riyad-sidq.js"></script>
+<script src="riyad-sidq-2.js"></script>
+<script src="riyad-muraqaba.js"></script>
+<script src="riyad-muraqaba-2.js"></script>
+<script src="riyad-muraqaba-3.js"></script>
+<script src="riyad-taqwa.js"></script>
+<script src="riyad-tawakkul.js"></script>
+<script src="riyad-tawakkul-2.js"></script>
+<script src="quran-extra.js"></script>
+<script src="script.js"></script>
+<script src="quran-ui.js"></script>
+<script src="quran-text.js"></script>
+<script src="quran-audio.js"></script>
+
+
+  </body>
+</html>
